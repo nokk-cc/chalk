@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="2 2 96 96">
+  <!-- NØKK: the Ø, the app icon, in fuchsia (#E400F5): Chalk's colour, also every control that is on.
+       The same shapes as in Dead Air and Talk Timing, but drawn larger, right out to the edge of the square
+       (which cuts off the ends of the stroke): at their size the fuchsia read as a smaller icon in the taskbar.
+       build/icon.ico and build/icon.png are drawn from the same shapes by scripts/make-icon.ps1. -->
+  <rect x="2" y="2" width="96" height="96" fill="#000000" fill-opacity="0.01"/>
+  <g transform="translate(50 50) scale(1.119) translate(-50 -50)">
+    <path fill="#E400F5" fill-rule="evenodd" d="M92 50 A42 42 0 1 0 8 50 A42 42 0 1 0 92 50 Z M78 50 A28 28 0 1 1 22 50 A28 28 0 1 1 78 50 Z"/>
+    <path fill="#E400F5" d="M76 4 H88 L24 96 H12 Z"/>
+  </g>
+</svg>

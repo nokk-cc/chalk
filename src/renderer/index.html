@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- 'unsafe-eval' is required by the offline speech engine (its WebAssembly bindings build functions at runtime). Only local files are ever loaded. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' blob: data:; font-src 'self' data:">
+  <title>Chalk</title>
+  <link rel="stylesheet" href="_nm/@fontsource/inter/400.css">
+  <link rel="stylesheet" href="_nm/@fontsource/inter/500.css">
+  <link rel="stylesheet" href="_nm/@fontsource/inter/600.css">
+  <link rel="stylesheet" href="_nm/@fontsource/inter/700.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="board"></canvas>
+    <canvas id="overlay"></canvas>
+    <textarea id="text-editor" spellcheck="false" hidden></textarea>
+  </div>
+
+  <!-- The only part of the interface that is always on screen. -->
+  <nav id="sidebar">
+    <button data-tool="select" data-tip="Select · V"><i data-icon="mouse-pointer-2"></i></button>
+    <button data-tool="hand" data-tip="Hand: pan and play · H"><i data-icon="hand"></i></button>
+    <button data-tool="draw" id="draw-btn" data-tip="Draw"><i data-icon="pen"></i></button>
+    <button data-tool="eraser" data-tip="Eraser · E"><i data-icon="eraser"></i></button>
+    <button data-tool="shape" id="shape-btn" data-tip="Shapes · R O L A"><i data-icon="shapes"></i></button>
+    <button data-tool="text" data-tip="Text · T"><i data-icon="type"></i></button>
+    <button data-tool="laser" data-tip="Laser pointer · K"><i data-icon="sword"></i></button>
+    <span class="hr"></span>
+    <button id="add-media" data-tip="Add images, video or audio"><i data-icon="plus"></i></button>
+    <button id="widgets-btn" data-tip="Widgets"><i data-icon="layout-grid"></i></button>
+    <span class="hr"></span>
+    <button id="undo" data-tip="Undo · Ctrl+Z"><i data-icon="undo-2"></i></button>
+    <button id="redo" data-tip="Redo · Ctrl+Shift+Z"><i data-icon="redo-2"></i></button>
+    <span class="hr"></span>
+    <button id="mic-toggle" data-tip="Microphone"><i data-icon="mic"></i></button>
+    <button id="rec-toggle" class="rec-btn" data-tip="Record · F6"><span class="rec-dot"></span><span id="rec-time" hidden>0:00</span></button>
+    <span class="hr"></span>
+    <button id="menu-btn" data-tip="Menu"><i data-icon="menu"></i></button>
+    <button id="settings-btn" data-tip="Devices and recording"><i data-icon="settings"></i></button>
+  </nav>
+
+  <!-- Options for the current tool or selection: opens beside the sidebar, closes when you work. -->
+  <div id="propbar" class="panel" hidden></div>
+
+  <aside id="minimap"><canvas width="400" height="228"></canvas></aside>
+  <div id="zoom-readout"></div>
+
+  <div id="mediabar" class="panel" hidden>
+    <button id="mb-play"><i data-icon="play"></i></button>
+    <span id="mb-time" class="mono">0:00</span>
+    <input id="mb-seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <span id="mb-dur" class="mono">0:00</span>
+    <button id="mb-mute"><i data-icon="volume-2"></i></button>
+    <input id="mb-vol" type="range" min="0" max="100" value="100" aria-label="Volume">
+    <button id="mb-loop" data-tip="Loop" data-tip-pos="top"><i data-icon="repeat"></i></button>
+  </div>
+
+  <div id="settings" class="panel" hidden></div>
+  <div id="menu" class="panel" hidden></div>
+  <div id="toasts"></div>
+  <div id="drop-hint" hidden><div>Drop to add to the board</div></div>
+
+  <div id="about" class="modal" hidden>
+    <div class="panel about-box" role="dialog" aria-label="About Chalk">
+      <img src="assets/chalk.svg" alt="" width="56" height="56">
+      <div id="about-title" class="about-title">Chalk</div>
+      <div class="about-line">A simple board for teaching: lay out clips, draw, talk and record.</div>
+      <button id="about-site" class="link">nokk.cc</button>
+      <div class="about-credits">Fonts from Fontsource (open-source licences). Icons by Lucide (ISC). Offline speech by Vosk (Apache 2.0).</div>
+      <button id="about-close" class="flat">Close</button>
+    </div>
+  </div>
+
+  <!-- Questions the app asks (save before closing, and so on): in the app's own colours, never a system box. -->
+  <div id="ask" class="modal" hidden>
+    <div class="panel ask-box" role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-detail">
+      <div id="ask-title" class="about-title"></div>
+      <div id="ask-detail" class="about-line"></div>
+      <div id="ask-buttons"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
