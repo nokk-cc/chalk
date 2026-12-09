@@ -10,7 +10,7 @@
     "fetch-model": "node scripts/fetch-model.mjs"
   },
   "author": "Nøkk",
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-only",
   "devDependencies": {
     "electron": "^45.6.1"
   },
